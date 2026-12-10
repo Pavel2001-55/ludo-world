@@ -29,19 +29,19 @@ body{background:#0f172a;color:#fff;overflow-x:hidden;min-height:100vh;display:fl
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:10px 0}
 .seat{background:#1e293b;border:1.5px dashed #475569;padding:12px;border-radius:12px;font-weight:800;color:#94a3b8;font-size:13px;cursor:pointer}
 .seat.ok{border-style:solid;border-color:#22c55e;color:#fff;background:#14532d}
-.tbar-bg{width:100%;max-width:376px;height:7px;background:#0f172a;border-radius:6px;overflow:hidden;margin:4px 0 6px;border:1px solid #334155}
+.tbar-bg{width:100%;max-width:390px;height:7px;background:#0f172a;border-radius:6px;overflow:hidden;margin:4px 0 6px;border:1px solid #334155}
 .tbar-fill{height:100%;width:100%;background:#22c55e;transition:width .25s linear,background .3s}
-.prow{display:flex;justify-content:space-between;width:100%;max-width:376px;margin:4px 0;gap:8px}
+.prow{display:flex;justify-content:space-between;width:100%;max-width:390px;margin:4px 0;gap:8px}
 .pcard{flex:1;background:#1e293b;border:2px solid #334155;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:6px;cursor:pointer;text-align:left;min-height:38px}
 .pcard.turn{box-shadow:0 0 12px #facc15;border-color:#facc15}
 .pcard.empty{opacity:.3;pointer-events:none}
-.board-wrap{position:relative;background:#1e293b;padding:6px;border-radius:16px;border:2px solid #475569;margin:4px 0}
-canvas#brd{display:block;width:min(92vw,376px);height:min(92vw,376px);border-radius:10px;cursor:pointer}
+.board-wrap{position:relative;width:100%;max-width:390px;background:#1e293b;padding:6px;border-radius:16px;border:2px solid #475569;margin:4px 0}
+canvas#brd{display:block;width:100%;aspect-ratio:1/1;border-radius:10px;cursor:pointer}
 .emo-pop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;pointer-events:none;animation:pop .9s forwards}
 @keyframes pop{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
 .emos{display:none;gap:6px;justify-content:center;margin:6px 0;width:100%}
 .ebtn{background:#1e293b;border:1px solid #475569;border-radius:10px;padding:6px 10px;font-size:18px;cursor:pointer}
-.dice-box{width:100%;max-width:376px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 10px;border-radius:15px;border:1.5px solid #475569}
+.dice-box{width:100%;max-width:390px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 10px;border-radius:15px;border:1.5px solid #475569}
 .dice{width:54px;height:54px;background:#fff;color:#0f172a;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.4);transition:transform .2s}
 .dice.roll{transform:rotate(360deg) scale(1.15)}
 .d-silver{background:linear-gradient(135deg,#f8fafc,#94a3b8)}.d-gold{background:linear-gradient(135deg,#fef08a,#ca8a04)}.d-em{background:linear-gradient(135deg,#6ee7b7,#059669);color:#fff}.d-neon{background:#06b6d4;color:#fff;box-shadow:0 0 14px #06b6d4}.d-fire{background:linear-gradient(135deg,#f97316,#b91c1c);color:#fff}
@@ -104,7 +104,7 @@ canvas#brd{display:block;width:min(92vw,376px);height:min(92vw,376px);border-rad
   <button class="btn" style="background:#334155" onclick="clearInterval(lobTimer);showScr('s_menu')">✖ Cancel</button>
 </div>
 <div class="scr" id="s_game">
-  <div style="display:flex;justify-content:space-between;width:100%;max-width:376px;margin-bottom:4px;gap:6px">
+  <div style="display:flex;justify-content:space-between;width:100%;max-width:390px;margin-bottom:4px;gap:6px">
     <button class="lbtn" id="brdToggle" style="flex:1" onclick="st.classicBrd=!st.classicBrd;save();drawBoard();updBrdBtn()">🎨 Board: Classic</button>
     <button class="lbtn" style="background:#7f1d1d;border-color:#ef4444" onclick="if(confirm('Leave match? Current bet will be lost.')){clearInterval(turnTimer);showScr('s_menu');}">🚪 Exit</button>
   </div>
@@ -112,7 +112,7 @@ canvas#brd{display:block;width:min(92vw,376px);height:min(92vw,376px);border-rad
     <div class="pcard" id="pc_0" onclick="clickSeat(0)"></div>
     <div class="pcard" id="pc_1" onclick="clickSeat(1)"></div>
   </div>
-  <div class="board-wrap" id="bWrap"><canvas id="brd" width="720" height="720"></canvas></div>
+  <div class="board-wrap" id="bWrap"><canvas id="brd" width="1080" height="1080"></canvas></div>
   <div class="prow">
     <div class="pcard" id="pc_3" onclick="clickSeat(3)"></div>
     <div class="pcard" id="pc_2" onclick="clickSeat(2)"></div>
@@ -367,7 +367,6 @@ function fillAndStart(){
   clearInterval(lobTimer);startMatch();
 }
 function inviteFriend(){const c=CITIES.find(x=>x.id===st.city)||CITIES[0];const txt=encodeURIComponent(`🎲 Join my Ludo World [${lobFmt}] table in ${c.name}! Stake: ${customBet} 🪙 • Prize: ${customPrize} 🪙`);window.open(`https://t.me{txt}`,'_blank');}
-
 const cv=document.getElementById('brd'),ctx=cv.getContext('2d'),SZ=24;
 const PATH=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const HOMES=[[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],[[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],[[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]];
@@ -543,7 +542,8 @@ function drawFlagAndMonument(x,y,s,cid){
 }
 
 function drawBoard(){
-  if(cv.width!==720){cv.width=720;cv.height=720;ctx.scale(2,2);}
+  if(cv.width!==1080){cv.width=1080;cv.height=1080;}
+  ctx.setTransform(3,0,0,3,0,0);
   const myCity=CITIES.find(x=>x.id===st.city)||CITIES[0];
   const bw=document.getElementById('bWrap');
   bw.style.background=st.classicBrd?'#1e293b':myCity.bg;bw.style.borderColor=st.classicBrd?'#64748b':myCity.rim;
